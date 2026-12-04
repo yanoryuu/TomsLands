@@ -32,17 +32,15 @@ public static class InterventionTooltipTexts
         {
             case HeroInterventionType.Heal:
             {
-                string body = $"勇者のHPを最大HPの{Pct(s.healRatio)}回復する";
-                if (s.healHeat > 0f) body += "\n配信が少し盛り上がる";
-                return new Entry("回復（緑スパ）", body, HealTitle);
+                return new Entry("回復（緑スパ）", $"最大HPの{Pct(s.healRatio)}回復", HealTitle);
             }
             case HeroInterventionType.Skill:
                 return new Entry("スキル（青スパ）",
-                    $"勇者の次の攻撃が{Mul(s.skillMultiplier)}倍。敵をクリック（パッドは Y）で狙える\n配信が盛り上がり、武器が売れやすくなる",
+                    $"次の攻撃が{Mul(s.skillMultiplier)}倍",
                     SkillTitle);
             default:
                 return new Entry("必殺技（赤スパ）",
-                    $"勇者の次の攻撃が{Mul(s.specialMultiplier)}倍（1配信{s.specialMaxPerStream}回まで）\n配信が大きく盛り上がり、武器が高く売れる",
+                    $"次の攻撃が{Mul(s.specialMultiplier)}倍（1配信{s.specialMaxPerStream}回まで）",
                     SpecialTitle);
         }
     }
@@ -53,19 +51,19 @@ public static class InterventionTooltipTexts
         {
             case DungeonInterventionType.Trap:
                 return new Entry("罠",
-                    $"勇者が次に受ける攻撃に\n最大HPの{Pct(s.trapBonusDamageRatio)}の追加ダメージ（防御無視）",
+                    $"次に受ける攻撃に最大HPの{Pct(s.trapBonusDamageRatio)}を追加",
                     DungeonTitle);
             case DungeonInterventionType.Curse:
                 return new Entry("呪い",
-                    $"勇者の防御力を{Pct(1f - s.curseDefenseMul)}下げる\n勇者が{s.curseHeroHits}回攻撃を受けるまで続く",
+                    $"防御力を{Pct(1f - s.curseDefenseMul)}下げる（{s.curseHeroHits}回被弾まで）",
                     DungeonTitle);
             case DungeonInterventionType.Reinforce:
                 return new Entry("増援",
-                    $"いまのフェーズに魔物を{s.reinforceCount}体追加する",
+                    $"魔物を{s.reinforceCount}体追加",
                     DungeonTitle);
             default:
             {
-                string body = $"ボスが強くなる（1配信{s.bossBuffMaxPerStream}回）\n攻撃{Mul(s.bossBuffAttackMul)}倍・被ダメ{Pct(1f - s.bossBuffDamageTakenMul)}減";
+                string body = $"攻撃{Mul(s.bossBuffAttackMul)}倍・被ダメ{Pct(1f - s.bossBuffDamageTakenMul)}減（1配信{s.bossBuffMaxPerStream}回）";
                 if (s.bossBuffDefensePierce > 0f) body += $"・防御{Pct(s.bossBuffDefensePierce)}無視";
                 return new Entry("ボス強化", body, DungeonTitle);
             }
@@ -74,8 +72,8 @@ public static class InterventionTooltipTexts
 
     /// <summary>めくりタブ: いま見ている面から、めくった先の面を説明する。</summary>
     public static Entry Tab(InterventionFace current) => current == InterventionFace.Hero
-        ? new Entry("→ ダンジョンへの出資", "めくると魔物側に出資して勇者を邪魔できる", DungeonTitle)
-        : new Entry("→ 勇者へのスパチャ", "めくると勇者にスパチャして助けられる", GoldTitle);
+        ? new Entry("→ ダンジョンへの出資", "", DungeonTitle)
+        : new Entry("→ 勇者へのスパチャ", "", GoldTitle);
 
     private static string Pct(float ratio) => $"{Mathf.RoundToInt(ratio * 100f)}%";
 

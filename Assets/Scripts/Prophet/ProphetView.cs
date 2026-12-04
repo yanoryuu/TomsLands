@@ -117,8 +117,6 @@ public class ProphetView : MonoBehaviour
     private static readonly Color ChipTextOn = new(0.23f, 0.14f, 0.08f, 1f);
     private static readonly Color ChipTextOff = new(1f, 0.95f, 0.84f, 1f);
 
-    private const string DefaultHint = "品のカードを上の枠へ（押してから枠を押しても入る。パッドは LB＝上げる・RB＝下げる）";
-
     [VContainer.Inject]
     public void Construct(BuzzSystem buzzSystem)
     {
@@ -161,7 +159,9 @@ public class ProphetView : MonoBehaviour
             focusScope.OnTabLeftEvent.AddListener(() => PlaceSelected(ProphetDirection.Up));
             focusScope.OnTabRightEvent.AddListener(() => PlaceSelected(ProphetDirection.Down));
         }
-        if (hintText != null) hintText.text = DefaultHint;
+        // 枠の下の操作説明と、力の回復の補足は出さない（情報を絞る）
+        if (hintText != null) hintText.gameObject.SetActive(false);
+        if (powerText != null) { var powerNote = powerText.transform.parent.Find("Note"); if (powerNote != null) powerNote.gameObject.SetActive(false); }
         UpdateFilterChips();
         UpdateSortLabel();
     }
@@ -406,7 +406,6 @@ public class ProphetView : MonoBehaviour
         ClearPreview(null);
         if (focusScope != null) focusScope.SetCancelAction(string.IsNullOrEmpty(itemId) ? null : () => CancelSelection());
         OnHint.OnNext(string.IsNullOrEmpty(itemId) ? null : "入れる枠を押しておくれ。上げるなら緑、下げるなら赤だよ。");
-        if (hintText != null) hintText.text = string.IsNullOrEmpty(itemId) ? DefaultHint : "入れる枠を押す（LB＝上げる・RB＝下げる。やめるときは B / Esc）";
     }
 
     private void CancelSelection()

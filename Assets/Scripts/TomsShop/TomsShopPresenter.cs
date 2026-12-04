@@ -751,7 +751,7 @@ public class TomsShopPresenter : IDisposable, IPresenter, IStartable
         if (!string.IsNullOrEmpty(dungeon)) sb.AppendLine($"配信先: {dungeon}");
         sb.AppendLine($"勇者の装備: {DescribeHeroEquipment()}");
         sb.Append(final
-            ? "最後の配信です。終わったら決算で、在庫は今の相場で評価されます。"
+            ? "最後の配信です。"
             : "配信の日は装備を変えられません。");
 
         popUpManager.Show(new PopUpData

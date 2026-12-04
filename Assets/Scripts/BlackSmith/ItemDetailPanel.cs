@@ -175,7 +175,7 @@ public class ItemDetailPanel : MonoBehaviour
             bool hasDividend = runtime.DividendPerTurn > 0;
             dividendText.gameObject.SetActive(hasDividend);
             if (hasDividend)
-                dividendText.text = $"配当 {runtime.DividendPerTurn:N0}G/日・個（保有で毎日入金）";
+                dividendText.text = $"配当 {runtime.DividendPerTurn:N0}G/日・個";
         }
     }
 

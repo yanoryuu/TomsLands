@@ -553,9 +553,7 @@ public class VillageView : MonoBehaviour
     private Tween rankUpCelebrationDelay;
 
     /// <summary>
-    /// 格上げポップの動き（ポップはぽよんと開く・紋章が祝いのハンコで押されてからポップに収まる・増えた星が順に弾む・後ろの光がゆっくり回る）。
-    /// #5 祝い: 紋章を Celebration のハンコとして押し（白い光・放射光・紙吹雪）、ハンコが引くのと入れ替わりにポップの紋章が弾んで出る。
-    /// 祝いを別にもう 1 つ重ねるのではなく、ポップの紋章の登場をそれに置き換える（紋章が二重に出ない）。
+    /// 格上げポップの動き（ポップはぽよんと開く・紋章が弾んで出る・増えた星が順に弾む・後ろの光がゆっくり回る）。
     /// 動きは UIMotion を通すので、省略モードでは最終状態（紋章・星が出た状態）に即なる。
     /// </summary>
     private void PlayRankUpDecor(int fromRank, int toRank)
@@ -572,21 +570,9 @@ public class VillageView : MonoBehaviour
         {
             var et = rankUpEmblem.transform;
             et.localScale = Vector3.zero;
-            float emblemDelay = 0.1f;
-            if (!UIMotion.IsSkip && rankUpEmblem.sprite != null)
-            {
-                // ポップが開き終わって紋章の位置が決まってから押す（開く途中は拡縮で位置がずれる）
-                const float openWait = 0.25f;
-                var emblemRect = rankUpEmblem.rectTransform;
-                var sprite = rankUpEmblem.sprite;
-                rankUpCelebrationDelay = UIMotion.Delay(openWait, () =>
-                {
-                    rankUpCelebrationDelay = null;
-                    if (emblemRect != null && emblemRect.gameObject.activeInHierarchy)
-                        Celebration.Play(null, sprite, null, emblemRect);
-                }, rankUpEmblem.gameObject);
-                emblemDelay = openWait + 1.3f; // ハンコが縮んで消えるのと入れ替わり
-            }
+            // 紋章のハンコ（Celebration の全画面のお祝い）は他の UI と重なるのでやめた。
+            // ポップが開き終わってから紋章を弾ませるだけにする
+            float emblemDelay = 0.25f;
             UIMotion.Run(et.DOScale(1f, 0.45f).SetEase(Ease.OutBack).SetDelay(emblemDelay), rankUpEmblem.gameObject);
         }
         if (rankUpStarsAfter != null && toRank >= 0)

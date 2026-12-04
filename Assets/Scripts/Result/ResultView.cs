@@ -442,7 +442,7 @@ public class ResultView : MonoBehaviour
     /// </summary>
     public void PlayNewBestCelebration()
     {
-        Celebration.Play("自己ベスト更新！");
+        // 他の UI と重なるので、お祝い演出は出さない（呼び出し側はそのまま）
     }
 
     public void SetSkipEnabled(bool enabled)

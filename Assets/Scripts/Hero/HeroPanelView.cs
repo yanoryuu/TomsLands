@@ -64,7 +64,7 @@ public class HeroPanelView : MonoBehaviour
     [SerializeField] private Color clearPipOffColor = new Color32(0x4A, 0x30, 0x20, 0xFF);
 
     [Header("作戦")]
-    [Tooltip("閉じた枠の「作戦: 攻撃重視（武器↑）」（TMP_Dropdown の captionText は使わない。一覧の 2 行の表記で上書きされるため）")]
+    [Tooltip("閉じた枠の「作戦: 攻撃重視」（TMP_Dropdown の captionText は使わない。一覧の 2 行の表記で上書きされるため）")]
     [SerializeField] private TextMeshProUGUI tacticsCaptionText;
     [SerializeField] private Image tacticsCaptionIcon;
     [Tooltip("閉じた枠の下に出す一言の説明")]
@@ -375,25 +375,21 @@ public class HeroPanelView : MonoBehaviour
         foreach (HeroTactics tactics in Enum.GetValues(typeof(HeroTactics)))
         {
             tacticsValues.Add(tactics);
-            string desc = TacticsShortDescription(tactics);
-            string text = string.IsNullOrEmpty(desc)
-                ? GetTacticsLabel(tactics)
-                : $"{GetTacticsLabel(tactics)}\n<size=70%><color=#F1DDB8>{desc}</color></size>";
-            options.Add(new TMP_Dropdown.OptionData(text, TacticsIcon(tactics), Color.white));
+            options.Add(new TMP_Dropdown.OptionData(GetTacticsLabel(tactics), TacticsIcon(tactics), Color.white));
         }
 
         tacticsDropdown.AddOptions(options);
         int selectedIndex = Mathf.Max(0, tacticsValues.IndexOf(selected));
         tacticsDropdown.SetValueWithoutNotify(selectedIndex);
         tacticsDropdown.RefreshShownValue();
-        // 閉じた枠は「作戦: 攻撃重視（武器↑）」・アイコン・一言の説明を View が出す
+        // 閉じた枠は「作戦: 攻撃重視」・アイコン・一言の説明を View が出す
         if (tacticsCaptionText != null) tacticsCaptionText.text = $"作戦: {GetTacticsLabel(selected)}";
         if (tacticsCaptionIcon != null)
         {
             tacticsCaptionIcon.sprite = TacticsIcon(selected);
             tacticsCaptionIcon.enabled = tacticsCaptionIcon.sprite != null;
         }
-        if (tacticsDescText != null) tacticsDescText.text = TacticsShortDescription(selected);
+        if (tacticsDescText != null) tacticsDescText.text = string.Empty;
         suppressEvents = false;
     }
 
@@ -622,7 +618,6 @@ public class HeroPanelView : MonoBehaviour
         DragFeel.Lift(ghost);
         slot.SetCarryTarget(true);
         ShowPreview(card);
-        OnHoverEnter.OnNext(CarryHint); // セリフの板に置き方を出す（やめる・置くと元のセリフに戻る）
         if (focusScope != null)
         {
             focusScope.SetCancelAction(() => EndCarry(silent: false));
@@ -677,8 +672,6 @@ public class HeroPanelView : MonoBehaviour
         SetPreviewVisible(false);
         if (focusScope != null) focusScope.SetCancelAction(null);
     }
-
-    private const string CarryHint = "光っている枠に置くと装備する（カードをもう一度押しても付く。やめるときは B / Esc）";
 
     private RectTransform CreateGhost(HeroEquipmentCard card)
     {
@@ -769,12 +762,10 @@ public class HeroPanelView : MonoBehaviour
         return tacticsIcons != null && i >= 0 && i < tacticsIcons.Length ? tacticsIcons[i] : null;
     }
 
-    /// <summary>「攻撃重視（武器↑）」。呼び名は HeroBattleInfluence に揃え、いちばん強く上がる値動きを添える。</summary>
+    /// <summary>「攻撃重視」。呼び名は HeroBattleInfluence に揃える。</summary>
     private static string GetTacticsLabel(HeroTactics tactics)
     {
-        string tag = HeroBattleInfluence.GetStrongestEffectTag(tactics);
-        string name = HeroBattleInfluence.GetDisplayName(tactics);
-        return string.IsNullOrEmpty(tag) ? name : $"{name}（{tag}）";
+        return HeroBattleInfluence.GetDisplayName(tactics);
     }
 
     /// <summary>

@@ -62,6 +62,9 @@ public class BuzzModeOverlayView : MonoBehaviour
     [Tooltip("フレームのパルス点滅の片道時間")]
     [SerializeField] private float pulseDuration = 0.7f;
     [SerializeField] private float pulseMinAlpha = 0.72f;
+    [Tooltip("枠の不透明度（他の UI と重なるので薄くする）。パルスはこの値 × pulseMinAlpha まで下がる")]
+    [Range(0f, 1f)]
+    [SerializeField] private float frameAlpha = 0.35f;
 
     private Sequence _showSequence;
     private Tween _fadeTween;
@@ -200,7 +203,7 @@ public class BuzzModeOverlayView : MonoBehaviour
             if (frameSprite != null)
             {
                 frameImage.sprite = frameSprite;
-                frameImage.color = Color.white;
+                frameImage.color = new Color(1f, 1f, 1f, frameAlpha);
                 frameImage.material = frameMaterial;
             }
         }
@@ -223,7 +226,7 @@ public class BuzzModeOverlayView : MonoBehaviour
         if (frameImage == null || !frameImage.gameObject.activeSelf) return;
 
         _pulseTween = frameImage
-            .DOFade(pulseMinAlpha, pulseDuration)
+            .DOFade(frameAlpha * pulseMinAlpha, pulseDuration)
             .SetEase(Ease.InOutSine)
             .SetLoops(-1, LoopType.Yoyo)
             .OnKill(() =>
@@ -231,7 +234,7 @@ public class BuzzModeOverlayView : MonoBehaviour
                 if (frameImage != null)
                 {
                     Color c = frameImage.color;
-                    c.a = 1f;
+                    c.a = frameAlpha;
                     frameImage.color = c;
                 }
             });
