@@ -224,7 +224,7 @@ public class MapInfoView : MonoBehaviour
             if (purchased)
                 detailDescriptionText.text = data.dungeonDescription;
             else if (sellable)
-                detailDescriptionText.text = "？？？\n\n情報を購入すると、このダンジョンの弱点属性・推奨レベル・詳しい様子がわかる。";
+                detailDescriptionText.text = "？？？";
             else
                 detailDescriptionText.text = "？？？\n\nこの場所の情報は、この店では扱っていないらしい……。";
         }

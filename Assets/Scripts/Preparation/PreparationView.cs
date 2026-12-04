@@ -255,6 +255,8 @@ public class PreparationView : MonoBehaviour
     public void ShowMessage(string message)
     {
         if (messageText != null) messageText.text = message;
+        if (messageText != null && messageText.transform.parent != null)
+            messageText.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(message));
     }
 
     /// <summary>持ち込み資金の表示を更新する。</summary>
@@ -282,7 +284,7 @@ public class PreparationView : MonoBehaviour
         if (creditUpgradeCostText != null)
             creditUpgradeCostText.text = isLimitMax
                 ? "持ち込み上限は最大"
-                : "村の銀行を増築すると上限が上がる";
+                : "";
     }
 
     /// <summary>

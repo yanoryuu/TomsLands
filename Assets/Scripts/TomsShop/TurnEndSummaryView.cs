@@ -100,14 +100,10 @@ public class TurnEndSummaryView : MonoBehaviour
         if (gradeCommentText != null)
             gradeCommentText.text = comment;
 
-        // ランク画像を弾ませる（瞬間表示にしない）
+        // ランク画像を弾ませる（瞬間表示にしない）。
+        // S の日だけ出していたお祝い演出は、他の UI と重なるのでやめた
         if (gradeImage != null && gradeImage.gameObject.activeInHierarchy)
-        {
             UIFx.Pop(gradeImage.transform, 0.6f, 0.3f);
-            // #5 最高評価の日だけ祝う（省略モードでは出ない）
-            if (grade == TurnGrade.S)
-                Celebration.Play("本日の評価 S！", null, null, gradeImage.rectTransform);
-        }
     }
 
     /// <summary>

@@ -304,7 +304,7 @@ public class ShopMachineView : MonoBehaviour
     public void ClearDetail()
     {
         if (detailNameText != null) detailNameText.text = "";
-        if (detailDescriptionText != null) detailDescriptionText.text = "設備を選んでください";
+        if (detailDescriptionText != null) detailDescriptionText.text = "";
         if (detailEffectText != null) detailEffectText.text = "";
         if (detailCostText != null) detailCostText.text = "";
         if (detailIcon != null) detailIcon.enabled = false;
@@ -316,7 +316,11 @@ public class ShopMachineView : MonoBehaviour
 
     public void ShowMessage(string message)
     {
-        if (messageText != null) messageText.text = message;
+        if (messageText == null) return;
+        messageText.text = message;
+        // 文が空のときは吹き出しの枠（親の Message）ごと隠す
+        var frame = messageText.transform.parent;
+        if (frame != null && frame != transform) frame.gameObject.SetActive(!string.IsNullOrEmpty(message));
     }
 }
 
