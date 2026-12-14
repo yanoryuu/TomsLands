@@ -107,7 +107,7 @@ public sealed class SaveSlotView : MonoBehaviour
                 : $"{title}村資金 {amount:N0}G　{info.TotalRuns}周";
         }
         if (info.IsCorrupted)
-            return "データが壊れています（削除できます）";
+            return "データが壊れています";
         return string.Empty;
     }
 

@@ -76,8 +76,8 @@ public sealed class ProphetSlotView : MonoBehaviour
         if (activeRoot != null) activeRoot.SetActive(false);
         if (lockMark != null) lockMark.SetActive(false);
         if (emptyText != null) emptyText.text = "ここに品のカードを入れる";
-        if (emptySubText != null)
-            emptySubText.text = $"需要が {effectTurns} 日{(direction == ProphetDirection.Up ? "上がる" : "下がる")}・力を 1 つ使う";
+        // 「需要が N 日上がる・力を 1 つ使う」の補足は出さない（情報を絞る）
+        if (emptySubText != null) emptySubText.gameObject.SetActive(false);
         SetBackgroundStrong(false);
     }
 
@@ -90,7 +90,9 @@ public sealed class ProphetSlotView : MonoBehaviour
         if (solidFrame != null) solidFrame.SetActive(true);
         if (emptyRoot != null) emptyRoot.SetActive(false);
         if (activeRoot != null) activeRoot.SetActive(true);
-        if (lockMark != null) lockMark.SetActive(true);
+        // 鍵（「切れるまで出し入れ不可」）は出さない。情報を絞るため
+        if (lockMark != null) lockMark.SetActive(false);
+        HideActiveNote();
         if (activeIcon != null)
         {
             activeIcon.sprite = info.Icon;
@@ -133,7 +135,13 @@ public sealed class ProphetSlotView : MonoBehaviour
     /// <summary>入れられない見た目（力が 0 のときなど）。押せるまま（押すと占い師が理由を言う）。</summary>
     public void SetBlocked(bool on)
     {
-        if (blockedShade != null) blockedShade.SetActive(on && !IsOccupied);
+        if (blockedShade != null)
+        {
+            blockedShade.SetActive(on && !IsOccupied);
+            // 幕の文は短くする（「配信 1 回で 1 つ回復」の補足は出さない。情報を絞る）
+            var label = blockedShade.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (label != null) label.text = "力が残っていない";
+        }
     }
 
     /// <summary>はまる演出（カードがめくれて入り、枠が弾む）。</summary>
@@ -148,6 +156,14 @@ public sealed class ProphetSlotView : MonoBehaviour
     public void PlayRejected()
     {
         UIMotion.Shake((RectTransform)transform);
+    }
+
+    /// <summary>使用中の枠の補足（「切れたら元の需要へ戻ろうと動く」）は出さない。情報を絞るため。</summary>
+    private void HideActiveNote()
+    {
+        if (activeRoot == null) return;
+        var note = activeRoot.transform.Find("Note");
+        if (note != null) note.gameObject.SetActive(false);
     }
 
     private void SetBackgroundStrong(bool strong)

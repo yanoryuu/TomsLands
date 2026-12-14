@@ -55,7 +55,18 @@ public static class ProphetUIBuilder
         }
     }
 
+    // 2026-12-04 以降、占い師の画面はプレハブを手で調整している（吹き出しを鍛冶屋・情報屋にそろえた、ヒントと鍵を外した など）。
+    // このツールで組み直すと手の調整が全部消えるので、メニューからは確認してから実行する。
     [MenuItem("Tools/TomsLands/占い師の画面を組み直す（上げる枠・下げる枠）")]
+    public static void BuildFromMenu()
+    {
+        if (!EditorUtility.DisplayDialog("占い師の画面を組み直す",
+                "FortuneTeller.prefab を一から組み直します。\n手で調整した配置（吹き出し・立ち絵・もどる・ヒントや鍵を外した状態）は全部消えます。\n実行しますか？",
+                "組み直す", "やめる"))
+            return;
+        Build();
+    }
+
     public static void Build()
     {
         AssetDatabase.Refresh();

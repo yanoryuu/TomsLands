@@ -93,7 +93,7 @@ public class ShopMachinePresenter : IStartable, IDisposable
     public void Entry()
     {
         selectedMachineId = null;
-        view?.ShowMessage("設備を置いて店を強化しよう。置いた設備はお金を払うと強化できる。");
+        view?.ShowMessage("");
         view?.ClearDetail();
         view?.HideProducedItemSelector();
         // 同じマシンは 1 台までになったので、台ごとの「設置済み一覧」は使わない（空にして隠す）
@@ -183,7 +183,7 @@ public class ShopMachinePresenter : IStartable, IDisposable
             Placed = true,
             Level = placed.Level,
             EffectLine = placed.Broken
-                ? $"<color={DangerColor}>故障中</color>　{machine.EffectSummaryAt(placed.Level)} が止まっている"
+                ? $"<color={DangerColor}>故障中</color>　{machine.EffectSummaryAt(placed.Level)}"
                 : machine.EffectSummaryAt(placed.Level),
             CostLine = $"{next}\n{DurabilityText(placed)}",
             CanUpgrade = !isMax && tomsModel.PlayerMoney.Value >= upgradeCost,
@@ -194,15 +194,14 @@ public class ShopMachinePresenter : IStartable, IDisposable
         };
     }
 
-    /// <summary>壊れやすさの一言（「あと 2 日は安心」「そろそろ危ない（明朝 30%）」「故障中」）。</summary>
+    /// <summary>壊れやすさの一言（「あと 2 日」「そろそろ危ない」「故障中」）。</summary>
     private string DurabilityText(PlacedMachine placed)
     {
-        if (placed.Broken) return $"<color={DangerColor}>修理するまで動かない</color>";
+        if (placed.Broken) return $"<color={DangerColor}>故障中</color>";
         int safe = machineModel.SafeMorningsLeft(placed);
         if (safe == int.MaxValue) return $"<color={SafeColor}>壊れない</color>";
-        if (safe > 0) return $"<color={SafeColor}>あと {safe} 日は安心</color>";
-        float chance = machineModel.NextBreakChance(placed);
-        return $"<color={WarnColor}>そろそろ危ない（明朝 {Mathf.RoundToInt(chance * 100f)}%）</color>";
+        if (safe > 0) return $"<color={SafeColor}>あと {safe} 日</color>";
+        return $"<color={WarnColor}>そろそろ危ない</color>";
     }
 
     /// <summary>
@@ -263,7 +262,7 @@ public class ShopMachinePresenter : IStartable, IDisposable
         if (machineModel.SetProducedItem(placement.PlacementId, itemId))
         {
             var runtime = itemModel.GetRuntimeItem(itemId);
-            view?.ShowMessage($"{machine.machineName} の生産を「{runtime?.ItemName}」に切り替えた。明日の朝から製造される。");
+            view?.ShowMessage($"{machine.machineName} の生産を「{runtime?.ItemName}」に切り替えた。");
         }
     }
 
@@ -274,17 +273,17 @@ public class ShopMachinePresenter : IStartable, IDisposable
 
         if (machineModel.IsPlaced(machine.machineId))
         {
-            view?.ShowMessage("同じ設備は1台までだ。強化して効果を上げよう。");
+            view?.ShowMessage("同じ設備は1台までだ。");
             return;
         }
         if (machine.requiredShopLevel > tomsModel.ShopLevel.Value)
         {
-            view?.ShowMessage($"店レベル {machine.requiredShopLevel} が必要だ。改装しよう。");
+            view?.ShowMessage($"店レベル {machine.requiredShopLevel} が必要だ。");
             return;
         }
         if (machineModel.PlacedCount >= MaxSlots)
         {
-            view?.ShowMessage("設置枠がいっぱいだ。撤去するか、店を改装して枠を増やそう。");
+            view?.ShowMessage("設置枠がいっぱいだ。");
             return;
         }
 
@@ -292,7 +291,7 @@ public class ShopMachinePresenter : IStartable, IDisposable
         if (placed != null)
         {
             SoundManager.Instance?.PlaySE("営業/SE_仕入れ完了");
-            view?.ShowMessage($"{machine.machineName}を設置した！ 効果は明日の朝から。");
+            view?.ShowMessage($"{machine.machineName}を設置した！");
             RefreshCatalog();
         }
         else
@@ -315,7 +314,7 @@ public class ShopMachinePresenter : IStartable, IDisposable
         if (machineModel.TryUpgrade(placed.PlacementId, tomsModel))
         {
             SoundManager.Instance?.PlaySE("営業/SE_仕入れ完了");
-            view?.ShowMessage($"{machine.machineName}を Lv{placed.Level} に強化した！ 新品同様だ。効果は明日の朝から。");
+            view?.ShowMessage($"{machine.machineName}を Lv{placed.Level} に強化した！");
             RefreshCatalog();
         }
         else
@@ -335,8 +334,8 @@ public class ShopMachinePresenter : IStartable, IDisposable
         {
             SoundManager.Instance?.PlaySE("営業/SE_仕入れ完了");
             view?.ShowMessage(wasBroken
-                ? $"{machine.machineName}を修理した。明日の朝からまた動く。"
-                : $"{machine.machineName}を点検した。しばらくは安心だ。");
+                ? $"{machine.machineName}を修理した。"
+                : $"{machine.machineName}を点検した。");
             RefreshCatalog();
         }
         else

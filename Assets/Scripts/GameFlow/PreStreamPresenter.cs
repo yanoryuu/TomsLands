@@ -97,7 +97,7 @@ public class PreStreamPresenter : IStartable, IDisposable
 
         // 最後の配信なら、終わったら決算だと先に知らせる（K-11）
         bool final = gameFlowManager.IsUpcomingStreamFinal();
-        string finalLine = final ? "\nこれが最後の配信。終わったら決算で、在庫は今の相場で評価されます。" : "";
+        string finalLine = final ? "\nこれが最後の配信。" : "";
         // 村 Lv5 の勝負（宣言・融資）をしていれば、何に張っているかを同じ本文に出す
         string betLines = BuildVillageBetLines();
 

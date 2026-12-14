@@ -48,7 +48,7 @@ public class VillagePresenter : IStartable, IDisposable
 
     public static void NotifyDebugFacilityLevelsChanged() => DebugFacilityLevelsChanged?.Invoke();
 
-    private const string DefaultMessage = "稼いだお金で村に投資しよう。施設に近づいて調べると詳細が見られる。";
+    private const string DefaultMessage = "";
 
     public VillagePresenter(VillageView view, VillageModel model, MetaProgressModel metaProgress,
         TutorialScenarioService tutorialScenario)
@@ -130,7 +130,7 @@ public class VillagePresenter : IStartable, IDisposable
         }
 
         if (hasArrival && !arrivalShown) PlayArrival(cleared, earned, converted, breakdown);
-        else view.ShowMessage("まずは立て看板を調べて、最初の施設を建ててみよう。");
+        else view.ShowMessage(DefaultMessage);
     }
 
     private void Bind()
@@ -433,7 +433,7 @@ public class VillagePresenter : IStartable, IDisposable
                 }
             }
             view.ShowMessage(VillageRank.IsTop(to)
-                ? "広場に自己ベストの掲示板が立った。調べると、ランの長さごとの最高の儲けが見られる。"
+                ? "広場に自己ベストの掲示板が立った。"
                 : $"トコの村が『{name}』になった！　{unlock}。");
         }
         catch (OperationCanceledException)

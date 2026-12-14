@@ -90,7 +90,7 @@ public class PreparationPresenter : IStartable, IDisposable
         Bind();
         BuildCatalogs();
         RefreshAll();
-        view.ShowMessage("出店の準備をしよう。持ち帰ったお金は村資金になっていて、上限まで持ち込める。スタートダッシュも村資金から買える。");
+        view.ShowMessage("");
 
         // 初回のみ: 出店準備の説明会話
         if (tutorialScenario != null && !tutorialScenario.HasSeen(PreparationTutorialLabel))
@@ -146,7 +146,7 @@ public class PreparationPresenter : IStartable, IDisposable
             string detail = PreparationModel.DescribeModeShort(difficulty);
             view.ShowMessage(string.IsNullOrEmpty(detail)
                 ? $"難易度「{DifficultyLabel(difficulty)}」を選択した。"
-                : $"「{DifficultyLabel(difficulty)}」を選んだ。{detail}で、最後の配信のあとに精算する。");
+                : $"「{DifficultyLabel(difficulty)}」を選んだ。{detail}");
             RefreshAll();
         }).AddTo(disposables);
 
@@ -276,7 +276,7 @@ public class PreparationPresenter : IStartable, IDisposable
         if (totalCost > metaProgress.VillageFunds)
         {
             // 持ち込みは村資金でクランプ済みなので、超えるのはスタートダッシュ分
-            view.ShowMessage($"村資金が足りない（必要 {totalCost:N0}G / 残高 {metaProgress.VillageFunds:N0}G）。持ち込みかスタートダッシュを減らそう。");
+            view.ShowMessage($"村資金が足りない（必要 {totalCost:N0}G / 残高 {metaProgress.VillageFunds:N0}G）");
             return;
         }
         if (totalCost > 0 && !metaProgress.TrySpendVillageFunds(totalCost))

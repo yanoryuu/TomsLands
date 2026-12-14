@@ -241,7 +241,7 @@ public class ProphetPresenter : IDisposable, IStartable
 
     private static string ShortReason(ProphetPlaceResult r) => r switch
     {
-        ProphetPlaceResult.NoPower => "力が残っていない\n<size=80%>配信 1 回で 1 つ回復</size>",
+        ProphetPlaceResult.NoPower => "力が残っていない",
         ProphetPlaceResult.NotEnoughMoney => "代金が足りない",
         ProphetPlaceResult.SlotInUse => "効果が切れるまで出し入れ不可",
         ProphetPlaceResult.SameItemInOtherSlot => "同じ品は両方の枠に入れられない",

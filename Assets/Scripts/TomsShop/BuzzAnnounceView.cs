@@ -69,6 +69,10 @@ public class BuzzAnnounceView : MonoBehaviour
         }
         if (characterImage != null)
             _defaultCharScale = characterImage.rectTransform.localScale.x;
+
+        // 説明の白い文は他の UI と重なるので出さない（タイトルだけにする）
+        if (buzzDescriptionText != null)
+            buzzDescriptionText.gameObject.SetActive(false);
     }
 
     /// <param name="detail">説明文の代わりに出す一文（倍率と、いつの入金に効くか。F-6）。null なら既定の説明</param>
@@ -84,12 +88,7 @@ public class BuzzAnnounceView : MonoBehaviour
             case BuzzType.Big:
                 Play("超バズ発生！！", detail ?? "大注目！売上が大幅にアップ！", bigTitleColor,
                     characterTint: Color.white, useRainbow: true, charScaleFactor: bigCharScale, flameShake: false);
-                // #5 超バズだけ祝う（タイトルが弾む瞬間に重ねる。省略モードでは出ない）
-                if (_currentSequence != null && buzzTitleText != null)
-                {
-                    var at = buzzTitleText.rectTransform;
-                    _currentSequence.InsertCallback(slideInDuration, () => Celebration.Play(null, null, null, at));
-                }
+                // 超バズのお祝い演出は他の UI と重なるのでやめた
                 break;
 
             default:

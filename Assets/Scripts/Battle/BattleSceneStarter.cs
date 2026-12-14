@@ -285,7 +285,7 @@ public class BattleSceneStarter : IAsyncStartable, IDisposable
                     // #9 補充ポップアップを出せない（別の補充・終了確認の最中）ときは、売り切れをトーストで知らせる。
                     // ポップアップ（AutoPlay が答える）はこれまでどおり。トーストは入力を受けない
                     if (_isRestockPopupShowing || _isEndConfirmShowing)
-                        Toast.Show($"「{item.ItemName}」も売り切れ（売り場の枠を押すと補充）", item.ItemIcon, ToastKind.Warn);
+                        Toast.Show($"「{item.ItemName}」も売り切れ", item.ItemIcon, ToastKind.Warn);
                     TryShowRestockAsync(item, battleCts.Token).Forget();
                 })
                 .AddTo(disposables);

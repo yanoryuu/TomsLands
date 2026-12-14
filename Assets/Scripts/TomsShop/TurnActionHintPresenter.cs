@@ -44,20 +44,13 @@ public class TurnActionHintPresenter : IStartable, IDisposable
 
     public void Start()
     {
-        _view.OnHintTapped
-            .Subscribe(Navigate)
-            .AddTo(_disposables);
-
-        // フェーズが変わるたびにヒントを現フェーズ向けに更新
-        _turnPhaseManager.CurrentTurnPhase
-            .Subscribe(_ => RefreshHints())
-            .AddTo(_disposables);
+        // ヒントは出さない（情報量を絞る方針）。欄ごと隠す
+        _view.Hide();
     }
 
     private void OnEnterShop()
     {
-        RefreshHints();
-        _view.Show();
+        _view.Hide();
     }
 
     /// <summary>現フェーズに属するヒントのみ表示する。</summary>

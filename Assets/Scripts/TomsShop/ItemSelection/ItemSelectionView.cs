@@ -270,7 +270,7 @@ public class ItemSelectionView : MonoBehaviour
         UpdateSlotCounter(used, max);
         Debug.Log($"[ItemSelection] 陳列枠が足りない（{used}/{max}）。店を改装すると枠が増える。");
         // #9 知らせ＋カウンタを首振り
-        Toast.Show($"陳列枠がいっぱいです（{used}/{max}）。店を改装すると増えます", null, ToastKind.Warn);
+        Toast.Show($"陳列枠がいっぱいです（{used}/{max}）", null, ToastKind.Warn);
         if (slotCounterText != null) UIMotion.Shake(slotCounterText.rectTransform);
     }
 }

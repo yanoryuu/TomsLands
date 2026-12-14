@@ -5769,7 +5769,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u60C5\u5831\u5C4B\u3092\u80B2\u3066\u308B\u3068\u3001\u53D6\u5F15\u6240\u3067\u6271\u3048\u308B\u91D1\u878D\u5546\u54C1\u304C\u5897\u3048\u308B\u3002"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 71cf4f424833867499966a85dfd73f06, type: 2}
   m_sharedMaterial: {fileID: -8986230773758216685, guid: 71cf4f424833867499966a85dfd73f06, type: 2}

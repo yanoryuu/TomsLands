@@ -57,7 +57,7 @@ public class ShopUpgradePresenter : IStartable, IDisposable
 
     public void Entry()
     {
-        view?.ShowMessage("店を改装して、より多くの商品を並べよう。");
+        view?.ShowMessage("");
         Refresh();
     }
 
