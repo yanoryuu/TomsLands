@@ -111,7 +111,7 @@ public class StreamingSettingPresenter : IDisposable
     }
 
     /// <summary>
-    /// 行き先のダンジョン欄。名前はいつでも出し、レベルと弱点は情報を買ってあるときだけ出す
+    /// 行き先のダンジョン欄。名前とアイコンはいつでも出し、レベル・弱点・紹介文は情報を買ってあるときだけ出す
     /// （情報屋の地図・地図の名札と同じ開示ルール）。
     /// </summary>
     private void ShowDungeonInfo()
@@ -119,7 +119,7 @@ public class StreamingSettingPresenter : IDisposable
         var dungeon = _battleInputData != null ? _dungeonCatalog?.GetDungeon(_battleInputData.DungeonKey) : null;
         if (dungeon == null)
         {
-            _view.ShowDungeonInfo("—", "？", "？");
+            _view.ShowDungeonInfo("—", "？", "？", null, "？？？");
             return;
         }
 
@@ -127,7 +127,9 @@ public class StreamingSettingPresenter : IDisposable
         _view.ShowDungeonInfo(
             dungeon.dungeonName,
             purchased ? (_battleInputData.DungeonLevel <= DungeonLevels.Unfunded ? "0（未出資）" : _battleInputData.DungeonLevel.ToString()) : "？", // 見出し「レベル：」はシーン側にある
-            purchased ? ItemAttributeText.ToJapanese(dungeon.requiredAttribute) : "？");
+            purchased ? ItemAttributeText.ToJapanese(dungeon.requiredAttribute) : "？",
+            dungeon.dungeonIcon,
+            purchased ? dungeon.dungeonDescription : "？？？");
     }
 
     /// <summary>
