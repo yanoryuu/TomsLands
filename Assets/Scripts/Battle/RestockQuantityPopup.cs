@@ -67,6 +67,9 @@ public class RestockQuantityPopup : MonoBehaviour
         _maxQuantity = Mathf.Max(0, maxQuantity);
         _quantity = Mathf.Clamp(10, _maxQuantity > 0 ? 1 : 0, _maxQuantity); // 既定10個（買える範囲に丸める）
 
+        // 勇者の HP/MP（StatusCanvas）は配信 UI より前に描かれ、補充パネルに数字が被るので出している間は隠す
+        CharacterView.SetAllOverlayStatusSuppressed(true);
+
         if (titleText) titleText.text = $"「{runtime.ItemName}」を補充";
         // #1 ぽよんと開く（閉じ演出の途中なら取り消して開く。表示状態は呼んだ時点で決まる）
         if (panel) UIMotion.Open(panel);
@@ -111,8 +114,18 @@ public class RestockQuantityPopup : MonoBehaviour
             _tcs = null;
             // #1 縮んで閉じる（0.15 秒。省略モード・非表示中は即）。中身は閉じ終わってから隠す
             // （閉じる途中に次の ShowAsync が来たら Open が取り消すので、そのときは隠さない）
-            if (panel) UIMotion.Close(panel, () => { if (_tcs == null && detailPanel != null) detailPanel.Hide(); });
-            else detailPanel.Hide();
+            // HP/MP は閉じ終わってから戻す（閉じる演出の間に数字が前に出ないように）
+            if (panel) UIMotion.Close(panel, () =>
+            {
+                if (_tcs != null) return;
+                if (detailPanel != null) detailPanel.Hide();
+                CharacterView.SetAllOverlayStatusSuppressed(false);
+            });
+            else
+            {
+                detailPanel.Hide();
+                CharacterView.SetAllOverlayStatusSuppressed(false);
+            }
         }
         return result;
     }
