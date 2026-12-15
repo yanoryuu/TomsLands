@@ -99,6 +99,34 @@ public class CharacterView : MonoBehaviour
     /// </summary>
     public void SetOverlayStatusVisible(bool visible)
     {
+        overlayPhaseVisible = visible;
+        ApplyOverlayStatus();
+    }
+
+    /// <summary>
+    /// 配信中のポップアップ（在庫補充など）を出している間だけ、重ねて出す HP/MP を隠す。
+    /// StatusCanvas（sortingOrder 11）は配信 UI の UICanvas（10）より前に描かれ、ポップアップに数字が被るため。
+    /// フェーズでの表示切り替え（SetOverlayStatusVisible）とは別に持ち、解除してもリザルトでは隠れたまま。
+    /// </summary>
+    public void SetOverlayStatusSuppressed(bool suppressed)
+    {
+        overlaySuppressed = suppressed;
+        ApplyOverlayStatus();
+    }
+
+    /// <summary>シーンにいる全キャラ（勇者・敵）の重ね描き HP/MP を、ポップアップ表示中だけ隠す／戻す。</summary>
+    public static void SetAllOverlayStatusSuppressed(bool suppressed)
+    {
+        foreach (var character in FindObjectsByType<CharacterView>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            character.SetOverlayStatusSuppressed(suppressed);
+    }
+
+    private bool overlayPhaseVisible = true;
+    private bool overlaySuppressed;
+
+    private void ApplyOverlayStatus()
+    {
+        bool visible = overlayPhaseVisible && !overlaySuppressed;
         foreach (var canvas in GetComponentsInChildren<Canvas>(true))
             if (canvas.renderMode == RenderMode.ScreenSpaceOverlay) canvas.enabled = visible;
     }
