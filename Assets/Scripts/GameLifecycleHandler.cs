@@ -136,6 +136,13 @@ public class GameLifecycleHandler : IStartable, IDisposable
             return;
         }
 
+        // 配信から帰ってきたときは、ここの Entry で朝の通知が始まる前に帰還のトコの一言を予約しておく。
+        // 配信の直前に起きて持ち越したイベントは上の RestorePendingEvent で戻っており、
+        // BattleResultHandler（この後の Start）の予約を待たずに Entry が会話より先に流してしまうため。
+        // 途中終了は会話を流さない（BattleResultHandler と同じ条件）
+        if (isReturningFromScene && _battleOutputData.HasResult && _battleOutputData.Result != BattleResult.Abort)
+            TokoTalk.ReserveStreamingReturn(_metaProgress);
+
         // --- Shopフェーズ進入を発火する ---
         // StateManager はコンストラクタで初期フェーズを ForceNotify するが、その時点では
         // TomsShopPresenter の RegisterOnEnter(Shop, Entry) がまだ登録されていないため
