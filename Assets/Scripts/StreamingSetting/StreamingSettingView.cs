@@ -25,6 +25,8 @@ public class StreamingSettingView : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dungeonNameText;
     [SerializeField] private TextMeshProUGUI dungeonLevelText;
     [SerializeField] private TextMeshProUGUI dungeonWeaknessText;
+    [SerializeField] private Image dungeonIconImage;
+    [SerializeField] private TextMeshProUGUI dungeonDescriptionText;
 
     public Subject<string> OnItemSelected     { get; } = new();
     public Subject<string> OnItemDeselected   { get; } = new();
@@ -92,12 +94,19 @@ public class StreamingSettingView : MonoBehaviour
             quickConfirmButton.gameObject.SetActive(count > 0);
     }
 
-    /// <summary>行き先のダンジョン欄（名前・レベル・弱点）。情報未購入の項目は呼び出し側で「？」にして渡す。</summary>
-    public void ShowDungeonInfo(string dungeonName, string level, string weakness)
+    /// <summary>行き先のダンジョン欄（名前・レベル・弱点・アイコン・紹介文）。情報未購入の項目は呼び出し側で「？」にして渡す。</summary>
+    public void ShowDungeonInfo(string dungeonName, string level, string weakness, Sprite icon, string description)
     {
         if (dungeonNameText != null) dungeonNameText.text = dungeonName;
         if (dungeonLevelText != null) dungeonLevelText.text = level;
         if (dungeonWeaknessText != null) dungeonWeaknessText.text = weakness;
+        if (dungeonIconImage != null)
+        {
+            dungeonIconImage.sprite = icon;
+            dungeonIconImage.preserveAspect = true;
+            dungeonIconImage.enabled = icon != null;
+        }
+        if (dungeonDescriptionText != null) dungeonDescriptionText.text = description;
     }
 
     /// <param name="matchupOf">品ごとの行き先との相性（null なら出さない）。値段と一緒に各行へ出す</param>
